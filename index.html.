@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Stars Space</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(160deg, #101b45, #080b20);
+}
+.container { max-width: 500px; margin: auto; }
+header { text-align: center; padding: 20px 0; }
+.logo { font-size: 55px; }
+h1 { color: #ffd76a; margin: 8px 0; }
+.subtitle { color: #b8c5ed; }
+.balance {
+  margin: 22px 0;
+  padding: 22px;
+  text-align: center;
+  border-radius: 18px;
+  background: #202e60;
+}
+.balance strong {
+  display: block;
+  color: #ffd76a;
+  font-size: 34px;
+  margin-top: 8px;
+}
+h2 { color: #ffd76a; }
+.task {
+  background: #19264f;
+  border: 1px solid #354778;
+  border-radius: 15px;
+  padding: 17px;
+  margin: 13px 0;
+}
+.task h3 { margin: 0 0 8px; }
+.task p { color: #bdc9e8; }
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px;
+  background: #ffd76a;
+  color: #172044;
+  font-size: 16px;
+  font-weight: bold;
+}
+button:disabled { background: #78819b; }
+.note {
+  color: #9eacd2;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🚀⭐</div>
+    <h1>Earn Stars Space</h1>
+    <div class="subtitle">Твоё космическое приключение!</div>
+  </header>
+
+  <div class="balance">
+    Твой баланс
+    <strong><span id="balance">0</span> ⭐</strong>
+  </div>
+
+  <h2>🌌 Доступные задания</h2>
+
+  <div class="task">
+    <h3>⭐ Космическое задание №1</h3>
+    <p>Нажми кнопку и получи виртуальные баллы.</p>
+    <button onclick="claim(this, 10)">Получить +10 ⭐</button>
+  </div>
+
+  <div class="task">
+    <h3>🪐 Космическое задание №2</h3>
+    <p>Выполни демонстрационное задание.</p>
+    <button onclick="claim(this, 15)">Получить +15 ⭐</button>
+  </div>
+
+  <div class="task">
+    <h3>🌙 Космическое задание №3</h3>
+    <p>Продолжай своё приключение!</p>
+    <button onclick="claim(this, 20)">Получить +20 ⭐</button>
+  </div>
+
+  <p class="note">
+    Демонстрационная версия. Баллы виртуальные,
+    не имеют денежной стоимости и не обмениваются на деньги.
+  </p>
+</div>
+
+<script>
+let balance = 0;
+
+function claim(button, points) {
+  balance += points;
+  document.getElementById("balance").textContent = balance;
+  button.textContent = "Получено ✓";
+  button.disabled = true;
+}
+</script>
+</body>
+</html>
